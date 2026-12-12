@@ -2,6 +2,7 @@ package pit2027;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertSame;
+import java.util.List;
 
 import java.time.LocalDate;
 
@@ -41,7 +42,7 @@ public class GestorAlquileresAppTest {
 
         gestor.agregarAlquiler(alquiler);
 
-        assertSame(alquiler, gestor.obtenerAlquileres()[0]);
+        assertSame(alquiler, gestor.obtenerAlquileres().get(0));
     }
 
     @Test
@@ -52,10 +53,10 @@ public class GestorAlquileresAppTest {
         Alquiler alquiler = crearAlquiler(vehiculo, cliente);
         gestor.agregarAlquiler(alquiler);
 
-        Alquiler[] alquileres = gestor.obtenerAlquileres(cliente);
+        List<Alquiler> alquileres = gestor.obtenerAlquileres(cliente);
 
-        assertEquals(1, alquileres.length);
-        assertSame(alquiler, alquileres[0]);
+        assertEquals(1, alquileres.size());
+        assertSame(alquiler, alquileres.get(0));
     }
 
     @Test
@@ -66,10 +67,10 @@ public class GestorAlquileresAppTest {
         Alquiler alquiler = crearAlquiler(vehiculo, cliente);
         gestor.agregarAlquiler(alquiler);
 
-        Alquiler[] alquileres = gestor.obtenerAlquileres(vehiculo);
+        List<Alquiler> alquileres = gestor.obtenerAlquileres(vehiculo);
 
-        assertEquals(1, alquileres.length);
-        assertSame(alquiler, alquileres[0]);
+        assertEquals(1, alquileres.size());
+        assertSame(alquiler, alquileres.get(0));
     }
 
     private Alquiler crearAlquiler(Vehiculo vehiculo, Cliente cliente) {
